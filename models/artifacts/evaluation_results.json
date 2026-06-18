@@ -1,18 +1,18 @@
 {
   "seasonal_naive": {
-    "mae": 11.318,
-    "rmse": 22.256,
-    "spike_mae_top5pct": 27.316,
-    "n_spike_hours": 196,
-    "negative_price_mae": 27.086,
-    "n_negative_hours": 100
+    "mae": 34.0,
+    "rmse": 59.803,
+    "spike_mae_top5pct": 64.866,
+    "n_spike_hours": 64,
+    "negative_price_mae": 56.096,
+    "n_negative_hours": 140
   },
   "lightgbm": {
-    "mae": 6.356,
-    "rmse": 14.155,
-    "spike_mae_top5pct": 24.516,
-    "n_spike_hours": 196,
-    "negative_price_mae": 19.447,
-    "n_negative_hours": 100
+    "mae": 13.012,
+    "rmse": 27.355,
+    "spike_mae_top5pct": 31.803,
+    "n_spike_hours": 64,
+    "negative_price_mae": 19.428,
+    "n_negative_hours": 140
   }
 }

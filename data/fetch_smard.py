@@ -39,13 +39,14 @@ import pandas as pd
 import requests
 
 BASE_URL = "https://www.smard.de/app/chart_data"
-REGION = "DE-LU"
+REGION_PRICE = "DE-LU"
+REGION_GENERATION = "DE"
 
 FILTERS = {
-    "day_ahead_price": "4169",
-    "total_load": "410",
-    "wind_onshore": "4067",
-    "solar": "4068",
+    "day_ahead_price":  ("4169", REGION_PRICE),
+    "total_load":       ("410",  REGION_GENERATION),
+    "wind_onshore":     ("4067", REGION_GENERATION),
+    "solar":            ("4068", REGION_GENERATION),
 }
 
 RESOLUTION = "hour"
@@ -69,7 +70,7 @@ def _get_with_retry(url: str) -> dict:
     raise RuntimeError(f"Failed to fetch {url} after {RETRY_COUNT} attempts: {last_exc}")
 
 
-def _available_timestamps(filter_id: str, region: str = REGION) -> list:
+def _available_timestamps(filter_id: str, region: str) -> list:
     url = f"{BASE_URL}/{filter_id}/{region}/index_{RESOLUTION}.json"
     data = _get_with_retry(url)
     timestamps = data.get("timestamps", [])
@@ -81,7 +82,7 @@ def _available_timestamps(filter_id: str, region: str = REGION) -> list:
     return timestamps
 
 
-def _fetch_series(filter_id: str, timestamp: int, region: str = REGION) -> pd.DataFrame:
+def _fetch_series(filter_id: str, timestamp: int, region: str) -> pd.DataFrame:
     url = f"{BASE_URL}/{filter_id}/{region}/{filter_id}_{region}_{RESOLUTION}_{timestamp}.json"
     data = _get_with_retry(url)
     series = data.get("series", [])
@@ -93,28 +94,21 @@ def _fetch_series(filter_id: str, timestamp: int, region: str = REGION) -> pd.Da
 
 
 def fetch_filter(filter_key: str, lookback_timestamps: int = 1) -> pd.DataFrame:
-    """
-    Fetch a full available history for a given filter key (see FILTERS).
-    lookback_timestamps: how many of the most recent "index" timestamps to
-    pull series for. SMARD's index splits history into chunks; using the
-    earliest available chunk index pulls the longest possible history.
-    """
-    filter_id = FILTERS[filter_key]
-    timestamps = _available_timestamps(filter_id)
-    # Earliest timestamp chunk gives the longest backward history.
-    chosen = timestamps[: max(1, lookback_timestamps)]
+    filter_id, region = FILTERS[filter_key]
+    timestamps = _available_timestamps(filter_id, region)
+    chosen = timestamps[-max(1, lookback_timestamps):]
 
     frames = []
     for ts in chosen:
-        frames.append(_fetch_series(filter_id, ts))
-        time.sleep(0.5)  # be polite to the public API
+        frames.append(_fetch_series(filter_id, ts, region))
+        time.sleep(0.5)
 
     df = pd.concat(frames, ignore_index=True).drop_duplicates(subset="datetime").sort_values("datetime")
     df = df.rename(columns={"value": filter_key})
     return df.reset_index(drop=True)
 
 
-def fetch_all(lookback_timestamps: int = 3) -> pd.DataFrame:
+def fetch_all(lookback_timestamps: int = 12) -> pd.DataFrame:  
     """
     Fetch and merge day-ahead price, load, wind, and solar into a single
     hourly dataframe indexed by datetime (UTC).
