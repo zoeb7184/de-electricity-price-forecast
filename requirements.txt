@@ -1,0 +1,13 @@
+pandas>=2.2,<3.0
+numpy>=1.26,<2.0
+requests>=2.31,<3.0
+lightgbm>=4.3,<5.0
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+pydantic>=2.6,<3.0
+streamlit>=1.38,<2.0
+plotly>=5.22,<6.0
+
+# Optional, only needed for the LSTM comparison in models/train.py.
+# Install separately if you want to reproduce that part of the report:
+#   pip install torch
