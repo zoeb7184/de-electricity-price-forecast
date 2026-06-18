@@ -14,5 +14,13 @@
     "n_spike_hours": 64,
     "negative_price_mae": 19.428,
     "n_negative_hours": 140
+  },
+  "lstm": {
+    "mae": 99.951,
+    "rmse": 115.269,
+    "spike_mae_top5pct": 211.289,
+    "n_spike_hours": 64,
+    "negative_price_mae": 24.33,
+    "n_negative_hours": 140
   }
 }
