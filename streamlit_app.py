@@ -30,7 +30,7 @@ PRIMARY = "#1F3864"
 ACCENT = "#E8A33D"
 BG_CARD = "#F4F6FA"
 
-API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000")
+API_BASE_URL = os.environ.get("API_BASE_URL", "https://de-electricity-price-forecast.onrender.com")
 ARTIFACTS_DIR = Path(__file__).resolve().parent / "models" / "artifacts"
 HISTORY_PATH = Path(__file__).resolve().parent / "data" / "electricity_data_synthetic.csv"
 
