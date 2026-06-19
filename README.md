@@ -2,8 +2,9 @@
 
 A forecasting system for German day-ahead electricity prices: real public market data, a baseline-vs-gradient-boosting-vs-LSTM model comparison, a FastAPI serving layer, and a Streamlit UI -- built as a portfolio project to demonstrate end-to-end applied ML, not just notebook-stage modeling.
 
-**Live demo:** _add your deployed Streamlit URL here_
-**API docs (if deployed):** `<api-url>/docs`
+**Live demo (UI):** [de-electricity-forecaster.streamlit.app](https://de-electricity-forecaster.streamlit.app)
+**API (live):** [de-electricity-price-forecast.onrender.com](https://de-electricity-price-forecast.onrender.com)
+**API docs:** [de-electricity-price-forecast.onrender.com/docs](https://de-electricity-price-forecast.onrender.com/docs)
 
 ## Why this problem is genuinely hard
 
